@@ -43,6 +43,16 @@ git push
 
 GitHub Pages updates the live site about a minute later.
 
+## Branch and tag rules
+
+- `main` is what GitHub Pages publishes. You can push to it directly, but GitHub blocks force-pushing
+  and deleting it, so the live site's history can't be lost by mistake.
+- Release tags (`v1.0`, `v1.1`, …) can't be moved or deleted, because the Download button links to
+  the file on each release.
+
+The app's code lives in [BuddhikaSandaruwan/SafeClean](https://github.com/BuddhikaSandaruwan/SafeClean),
+where every change goes through a pull request. See its CONTRIBUTING.md.
+
 ## Releasing a new SafeClean version
 
 1. Build and notarize the new DMG in the SafeClean project: `./scripts/make-dmg.sh`.

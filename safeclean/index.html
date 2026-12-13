@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SafeClean for Mac</title>
+  <meta name="description" content="SafeClean shows what's filling your Mac, explains every item and what removing it affects, and cleans only what you approve. For macOS 14 or later.">
+  <meta name="theme-color" content="#0f78b0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SafeClean for Mac">
+  <meta property="og:description" content="See what's filling your Mac and what's safe to remove. Review every item before anything is cleaned.">
+  <meta property="og:image" content="https://buddhikasandaruwan.github.io/safeclean/assets/img/og.jpg">
+  <meta property="og:url" content="https://buddhikasandaruwan.github.io/safeclean/">
+  <link rel="canonical" href="https://buddhikasandaruwan.github.io/safeclean/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-review" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.5 6.5 1.5 1.5 2.5-3M3.5 12l1.5 1.5 2.5-3M3.5 17.5 5 19l2.5-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.9 12.1A2 2 0 0 0 9.4 21h5.2a2 2 0 0 0 2-1.9L17.5 7M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.9 7 9.5 4.1-1.6 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9M12 8v4.5l3 2"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.5 12.2a9.5 9.5 0 0 1 13 0M9 15.6a4.8 4.8 0 0 1 6 0"/><circle cx="12" cy="19" r=".8"/><path d="m3.5 3.5 17 17"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="m12 2.8 2.3 1.9 3-.2.8 2.9 2.5 1.6-1 2.8 1 2.8-2.5 1.6-.8 2.9-3-.2L12 21.2l-2.3-1.9-3 .2-.8-2.9-2.5-1.6 1-2.8-1-2.8 2.5-1.6.8-2.9 3 .2L12 2.8Z"/><path d="m9 12 2.2 2.2L15.3 10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.8l2 2h7.2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8.5 4.5-8.5 4.5L3.5 8 12 3.5Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7.5-4.5 4.5L8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 18.5h19"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><path d="M5.5 13 7.8 6h8.4l2.3 7"/><rect x="3.5" y="13" width="17" height="6" rx="2"/><path d="M7 16h.01M10 16h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><img src="assets/img/icon-128.png" alt="" width="30" height="30">SafeClean</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#clean">What it cleans</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="support/">Support</a></li>
+      <li class="only-menu"><a class="btn btn-primary" href="download/">Download for Mac</a></li>
+    </ul>
+    <a class="btn btn-primary btn-small nav-cta" href="download/">Download</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero band" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="app-mark"><img src="assets/img/icon-256.png" alt="" width="52" height="52">SafeClean for Mac</div>
+        <h1 id="hero-title">See what's filling your Mac. Clean only what's safe.</h1>
+        <p class="lead">SafeClean measures every part of your disk, explains each item it finds and what removing it would affect, and removes nothing until you've reviewed it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="download/"><svg class="icon"><use href="#i-download"/></svg>Download for Mac</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <ul class="hero-meta">
+          <li><svg class="icon"><use href="#i-laptop"/></svg>macOS 14 or later</li>
+          <li><svg class="icon"><use href="#i-chip"/></svg>Apple silicon and Intel</li>
+          <li><svg class="icon"><use href="#i-badge"/></svg>Notarized by Apple</li>
+        </ul>
+        <p class="not-mac-note">SafeClean is a Mac app. Open this page on your Mac to download it.</p>
+      </div>
+
+      <div>
+        <div class="mac" role="img" aria-label="The SafeClean window showing What's Using Space: a bar of the whole disk split by category, and the biggest apps listed first.">
+          <div class="mac-bar"><span class="dots"><i></i><i></i><i></i></span><b>SafeClean</b></div>
+          <div class="mac-body">
+            <div class="mac-side">
+              <div class="side-item"><span class="sw" style="background:#8e8e93"><svg viewBox="0 0 24 24"><use href="#i-apps"/></svg></span><span>Overview</span></div>
+              <div class="side-item on"><span class="sw" style="background:#0a84ff"><svg viewBox="0 0 24 24"><use href="#i-disk"/></svg></span><span>What's Using Space<small>Measured 151.1 GB</small></span></div>
+              <p>What can be cleaned</p>
+              <div class="side-item"><span class="sw" style="background:#30b158"><svg viewBox="0 0 24 24"><use href="#i-layers"/></svg></span><span>App Caches<small>4.7 GB · 128 items</small></span><b class="pill">1.2 GB</b></div>
+              <div class="side-item"><span class="sw" style="background:#2f9e8f"><svg viewBox="0 0 24 24"><use href="#i-review"/></svg></span><span>Log Files<small>137 MB · 7 items</small></span></div>
+              <div class="side-item"><span class="sw" style="background:#e5862a"><svg viewBox="0 0 24 24"><use href="#i-eye"/></svg></span><span>Hidden System Caches<small>583 MB · 194 items</small></span></div>
+              <div class="side-item"><span class="sw" style="background:#d9731f"><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg></span><span>System Caches<small>18 MB · 3 items</small></span></div>
+              <div class="side-item"><span class="sw" style="background:#a86a32"><svg viewBox="0 0 24 24"><use href="#i-code"/></svg></span><span>Developer Package Caches<small>2.4 GB · 2 items</small></span></div>
+              <div class="side-item"><span class="sw" style="background:#e0443e"><svg viewBox="0 0 24 24"><use href="#i-download"/></svg></span><span>Old Downloads<small>3.2 GB · 12 items</small></span></div>
+              <div class="side-item"><span class="sw" style="background:#8e8e93"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg></span><span>Trash<small>1.1 GB</small></span></div>
+            </div>
+            <div class="mac-main">
+              <h4>What's Using Space</h4>
+              <p class="sub">Every part of your disk, biggest first. This page only measures.</p>
+              <div class="panel">
+                <div class="panel-head"><b>Macintosh HD</b><span>151.1 GB used · 94.0 GB free</span></div>
+                <div class="disk">
+                  <i style="width:12.73%;background:#0a84ff"></i><i style="width:11.59%;background:#bf5af2"></i><i style="width:10.04%;background:#8e8e93"></i><i style="width:9.26%;background:#ff375f"></i><i style="width:5.22%;background:#5e5ce6"></i><i style="width:3.79%;background:#32ade6"></i><i style="width:1.67%;background:#ffb340"></i><i style="width:7.34%;background:#636366"></i>
+                </div>
+                <div class="legend">
+                  <div><i style="background:#0a84ff"></i>Applications<em>31.2 GB</em></div>
+                  <div><i style="background:#bf5af2"></i>App data<em>28.4 GB</em></div>
+                  <div><i style="background:#8e8e93"></i>macOS<em>24.6 GB</em></div>
+                  <div><i style="background:#ff375f"></i>Photos &amp; media<em>22.7 GB</em></div>
+                  <div><i style="background:#5e5ce6"></i>Developer tools<em>12.8 GB</em></div>
+                  <div><i style="background:#32ade6"></i>Caches<em>9.3 GB</em></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><b>Applications</b><span>31.2 GB</span></div>
+                <div class="rows">
+                  <div class="row"><i class="ico" style="background:linear-gradient(150deg,#ff9f0a,#ff375f)"></i><span>Video Studio<small>Opened yesterday</small></span><span class="bar"><i style="width:100%"></i></span><b>4.98 GB</b></div>
+                  <div class="row"><i class="ico" style="background:linear-gradient(150deg,#5ac8fa,#0a84ff)"></i><span>Code Editor<small>Opened today</small></span><span class="bar"><i style="width:80%"></i></span><b>3.96 GB</b></div>
+                  <div class="row"><i class="ico" style="background:linear-gradient(150deg,#64d2ff,#5e5ce6)"></i><span>Photo Lab<small>Opened 3 days ago</small></span><span class="bar"><i style="width:53%"></i></span><b>2.62 GB</b></div>
+                  <div class="row"><i class="ico" style="background:linear-gradient(150deg,#30d158,#1f8a70)"></i><span>Music Maker<small>Opened 5 months ago</small></span><span class="bar"><i style="width:46%"></i></span><b>2.29 GB</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hero-note">Screens on this page show sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">Know what goes before anything goes.</h2>
+        <p class="lead">Three steps, and you decide every one of them.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="badge"><svg class="icon"><use href="#i-scan"/></svg></div>
+          <h3>Scan</h3>
+          <p>SafeClean looks through caches, logs, old downloads, developer files and more. Scanning only reads your disk.</p>
+          <span class="tag">Read-only</span>
+        </li>
+        <li class="step">
+          <div class="badge"><svg class="icon"><use href="#i-review"/></svg></div>
+          <h3>Review</h3>
+          <p>Every item shows what it is, which app it belongs to, how big it is and what removing it would change.</p>
+          <span class="tag">A risk level on every item</span>
+        </li>
+        <li class="step">
+          <div class="badge"><svg class="icon"><use href="#i-trash"/></svg></div>
+          <h3>Clean</h3>
+          <p>Only the items you tick are removed. They go to the Trash first, so you can still put them back.</p>
+          <span class="tag">Undo with Put Back</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="review" aria-labelledby="review-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="review-title">The impact is spelled out, item by item.</h2>
+        <p class="lead" style="margin-top:18px">Every cleanup opens with a review. You see exactly what will be removed, how much space comes back and what changes afterwards.</p>
+        <ul class="points">
+          <li><span class="pi"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>Three clear risk levels</b><span>Safe to clean, Use caution and Review carefully, so you know which items deserve a closer look.</span></div></li>
+          <li><span class="pi"><svg class="icon"><use href="#i-apps"/></svg></span><div><b>Clean one app at a time</b><span>Pick a single app and see every place it keeps files before you clean it.</span></div></li>
+          <li><span class="pi"><svg class="icon"><use href="#i-trash"/></svg></span><div><b>Trash or delete, your choice</b><span>Items go to the Trash by default. Delete permanently only when you choose to.</span></div></li>
+          <li><span class="pi"><svg class="icon"><use href="#i-history"/></svg></span><div><b>A written history</b><span>Every removal is recorded in a cleanup history you can open at any time.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="sheet" role="img" aria-label="A SafeClean review window listing three items with their size, risk level and what removing each one affects.">
+        <div class="sheet-top"><b>Review 3 items · 6.8 GB</b><span>Nothing is removed until you click the button below.</span></div>
+        <div class="sheet-item">
+          <span class="check"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+          <div>
+            <div class="name">Video Studio cache</div>
+            <div class="what">Temporary files Video Studio keeps to open projects faster.</div>
+            <span class="risk safe">Safe to clean</span>
+            <div class="impact"><b>What changes:</b> Video Studio rebuilds it the next time you open a project. Nothing breaks.</div>
+          </div>
+          <span class="size">3.9 GB</span>
+        </div>
+        <div class="sheet-item">
+          <span class="check"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+          <div>
+            <div class="name">npm package cache</div>
+            <div class="what">Packages downloaded by npm for your projects.</div>
+            <span class="risk caution">Use caution</span>
+            <div class="impact"><b>What changes:</b> Nothing breaks, but packages download again the next time you build.</div>
+          </div>
+          <span class="size">2.4 GB</span>
+        </div>
+        <div class="sheet-item">
+          <span class="check"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+          <div>
+            <div class="name">Installer.dmg</div>
+            <div class="what">In Downloads, not opened for 94 days.</div>
+            <span class="risk review">Review carefully</span>
+            <div class="impact"><b>What changes:</b> This can't be re-created. Keep it if you still need it.</div>
+          </div>
+          <span class="size">512 MB</span>
+        </div>
+        <div class="sheet-foot">
+          <span class="seg"><span class="on">Move to Trash</span><span>Delete permanently</span></span>
+          <span class="fake-btn">Move 3 Items to Trash</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="space" aria-labelledby="space-title">
+    <div class="wrap split flip">
+      <div>
+        <h2 id="space-title">Your whole disk, biggest first.</h2>
+        <p class="lead" style="margin-top:18px">What's Using Space measures apps, app data, developer tools, caches, memory swap and macOS itself, so you finally see where the gigabytes went.</p>
+        <ul class="points">
+          <li><span class="pi"><svg class="icon"><use href="#i-folder"/></svg></span><div><b>Look inside any folder</b><span>Click through folders, see the biggest items and show anything in Finder.</span></div></li>
+          <li><span class="pi"><svg class="icon"><use href="#i-eye"/></svg></span><div><b>Read-only, always</b><span>This view only measures. It never deletes anything.</span></div></li>
+          <li><span class="pi"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Private folders stay private</b><span>Documents, Desktop, Mail and Messages are measured only when you ask.</span></div></li>
+        </ul>
+      </div>
+
+      <figure class="usage" style="margin:0">
+        <div class="usage-head"><b>Macintosh HD</b><span>151.1 GB used of 245.1 GB</span></div>
+        <div class="disk" aria-hidden="true">
+          <i style="width:12.73%;background:#0a84ff"></i><i style="width:11.59%;background:#bf5af2"></i><i style="width:10.04%;background:#8e8e93"></i><i style="width:9.26%;background:#ff375f"></i><i style="width:5.22%;background:#5e5ce6"></i><i style="width:3.79%;background:#32ade6"></i><i style="width:1.67%;background:#ffb340"></i><i style="width:7.34%;background:#636366"></i>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>Applications</span><span class="track"><i style="width:100%;background:#0a84ff"></i></span><b>31.2 GB</b></div>
+          <div class="bar-row"><span>App data</span><span class="track"><i style="width:91%;background:#bf5af2"></i></span><b>28.4 GB</b></div>
+          <div class="bar-row"><span>macOS</span><span class="track"><i style="width:79%;background:#8e8e93"></i></span><b>24.6 GB</b></div>
+          <div class="bar-row"><span>Photos &amp; media</span><span class="track"><i style="width:73%;background:#ff375f"></i></span><b>22.7 GB</b></div>
+          <div class="bar-row"><span>Developer tools</span><span class="track"><i style="width:41%;background:#5e5ce6"></i></span><b>12.8 GB</b></div>
+          <div class="bar-row"><span>Caches</span><span class="track"><i style="width:30%;background:#32ade6"></i></span><b>9.3 GB</b></div>
+          <div class="bar-row"><span>Memory swap</span><span class="track"><i style="width:13%;background:#ffb340"></i></span><b>4.1 GB</b></div>
+          <div class="bar-row"><span>Everything else</span><span class="track"><i style="width:58%;background:#636366"></i></span><b>18.0 GB</b></div>
+        </div>
+        <figcaption class="caption">Sample data. SafeClean shows your own Mac's numbers.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band alt" id="clean" aria-labelledby="clean-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="clean-title">Clean the clutter you can't see.</h2>
+        <p class="lead">SafeClean knows where macOS, apps and developer tools keep the files that quietly fill your disk.</p>
+      </div>
+      <div class="groups">
+        <div class="group">
+          <div class="group-head"><span class="pi" style="background:#30b158"><svg class="icon"><use href="#i-layers"/></svg></span><h3>Everyday</h3></div>
+          <p>Files every Mac collects over time.</p>
+          <ul class="cats">
+            <li><b>App Caches <span class="risk safe">Safe to clean</span></b><span>Temporary files apps keep so they can open things faster.</span></li>
+            <li><b>Log Files <span class="risk safe">Safe to clean</span></b><span>Records apps write about what they did, used for troubleshooting.</span></li>
+            <li><b>Old Downloads <span class="risk review">Review carefully</span></b><span>Files in Downloads you haven't opened for 30+ days.</span></li>
+            <li><b>Trash <span class="risk caution">Use caution</span></b><span>Files you already deleted. They still use space.</span></li>
+            <li><b>iPhone &amp; iPad Backups <span class="risk review">Review carefully</span></b><span>Device backups that Finder saved on this Mac.</span></li>
+          </ul>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="pi" style="background:#e5862a"><svg class="icon"><use href="#i-gear"/></svg></span><h3>System</h3></div>
+          <p>Caches and logs macOS keeps for you and for every user.</p>
+          <ul class="cats">
+            <li><b>Hidden System Caches <span class="risk caution">Use caution</span></b><span>Caches macOS keeps in a hidden folder for your account.</span></li>
+            <li><b>System Caches <span class="risk caution">Use caution</span></b><span>Shared caches macOS and apps keep for all users.</span></li>
+            <li><b>System Log Files <span class="risk safe">Safe to clean</span></b><span>Logs and crash reports kept for all users.</span><em>System items are removed only after you enter your password in macOS's own window.</em></li>
+          </ul>
+        </div>
+        <div class="group">
+          <div class="group-head"><span class="pi" style="background:#5e5ce6"><svg class="icon"><use href="#i-code"/></svg></span><h3>For developers</h3></div>
+          <p>Build data, simulators and package caches that grow by gigabytes.</p>
+          <ul class="cats">
+            <li><b>Xcode Build Data <span class="risk safe">Safe to clean</span></b><span>Build products and indexes Xcode creates for each project.</span></li>
+            <li><b>Simulator &amp; Preview Caches <span class="risk safe">Safe to clean</span></b><span>Caches the iOS Simulator and SwiftUI previews rebuild themselves.</span></li>
+            <li><b>Device Support Files <span class="risk caution">Use caution</span></b><span>Debug symbols Xcode copied from devices you connected.</span></li>
+            <li><b>Xcode Archives <span class="risk review">Review carefully</span></b><span>Release builds you archived, with their debug symbols.</span></li>
+            <li><b>Developer Package Caches <span class="risk caution">Use caution</span></b><span>Packages downloaded by npm, Gradle, Cargo and other tools.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band trust" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="safety-title">Careful by design.</h2>
+        <p class="lead">SafeClean was built for one job: freeing space without breaking anything you care about.</p>
+      </div>
+      <div class="trust-grid">
+        <div><svg class="icon"><use href="#i-review"/></svg><h3>Nothing without your OK</h3><p>Scanning is read-only. Files are removed only after you review the list and confirm.</p></div>
+        <div><svg class="icon"><use href="#i-trash"/></svg><h3>The Trash comes first</h3><p>By default items go to the Trash, so Put Back works until you empty it.</p></div>
+        <div><svg class="icon"><use href="#i-shield"/></svg><h3>Protected folders</h3><p>Before anything is removed, SafeClean checks it's exactly where it should be, and refuses system folders and your main personal folders.</p></div>
+        <div><svg class="icon"><use href="#i-lock"/></svg><h3>Your password stays with macOS</h3><p>System items use macOS's own password window. SafeClean never sees or stores your password.</p></div>
+        <div><svg class="icon"><use href="#i-offline"/></svg><h3>No account, no tracking</h3><p>SafeClean doesn't connect to the internet. What it finds on your Mac stays on your Mac.</p></div>
+        <div><svg class="icon"><use href="#i-badge"/></svg><h3>Signed and notarized</h3><p>Signed with a Developer ID and checked by Apple's notary service before it reaches you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="apps-title">On your Mac today. More devices next.</h2>
+        <p class="lead">SafeClean starts on the Mac. An app for iPhone and iPad is on the way, with more to follow.</p>
+      </div>
+      <div class="devices">
+        <article class="device now">
+          <span class="kicker"><svg class="icon"><use href="#i-laptop"/></svg>Available now</span>
+          <h3>SafeClean for Mac</h3>
+          <p>Measure, review and clean your Mac's storage. For macOS 14 or later on Apple silicon and Intel.</p>
+          <a class="btn btn-white" href="download/"><svg class="icon"><use href="#i-download"/></svg>Download</a>
+          <svg class="icon art" aria-hidden="true"><use href="#i-laptop"/></svg>
+        </article>
+        <article class="device next">
+          <span class="kicker"><svg class="icon"><use href="#i-phone"/></svg>Coming later</span>
+          <h3>SafeClean for iPhone and iPad</h3>
+          <p>A SafeClean app for your other Apple devices is in the works. News will appear here first.</p>
+          <svg class="icon art" aria-hidden="true"><use href="#i-phone"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="specs" aria-labelledby="specs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="specs-title">Requirements and details.</h2>
+      </div>
+      <dl class="specs">
+        <div><svg class="icon"><use href="#i-laptop"/></svg><div><dt>macOS</dt><dd>macOS 14 Sonoma or later</dd></div></div>
+        <div><svg class="icon"><use href="#i-chip"/></svg><div><dt>Processor</dt><dd>Apple silicon and Intel (Universal)</dd></div></div>
+        <div><svg class="icon"><use href="#i-download"/></svg><div><dt>Download</dt><dd>2.1 MB disk image</dd></div></div>
+        <div><svg class="icon"><use href="#i-badge"/></svg><div><dt>Security</dt><dd>Developer ID signed, notarized by Apple</dd></div></div>
+        <div><svg class="icon"><use href="#i-offline"/></svg><div><dt>Privacy</dt><dd>No account and no data collected</dd></div></div>
+        <div><svg class="icon"><use href="#i-history"/></svg><div><dt>Version</dt><dd>1.0 · <a href="release-notes/">Release notes</a></dd></div></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is it safe to clean caches?</summary>
+          <div class="answer"><p>Caches are copies that apps rebuild when they need them. SafeClean marks every item Safe to clean, Use caution or Review carefully, explains what changes afterwards and moves items to the Trash by default.</p></div>
+        </details>
+        <details>
+          <summary>Will SafeClean delete my documents or photos?</summary>
+          <div class="answer"><p>No. SafeClean cleans only places where caches, logs and leftover files live, plus Old Downloads, which you review file by file. Documents, Desktop and Photos are measured when you ask, never cleaned.</p></div>
+        </details>
+        <details>
+          <summary>Why does SafeClean sometimes ask for my password?</summary>
+          <div class="answer"><p>Only to remove system caches and logs shared by all users. macOS shows its own password window, and SafeClean never sees what you type.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to give it Full Disk Access?</summary>
+          <div class="answer"><p>No, SafeClean works without it. Full Disk Access only lets it measure and clean the Trash, iPhone and iPad backups, Mail and Messages.</p></div>
+        </details>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-quiet" href="support/">More answers in Support <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="band cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <img src="assets/img/icon-256.png" alt="" width="96" height="96">
+      <h2 id="cta-title">Get your space back.</h2>
+      <p class="lead">Download SafeClean, review what it finds and choose what goes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="download/"><svg class="icon"><use href="#i-download"/></svg>Download for Mac</a>
+      </div>
+      <ul class="hero-meta">
+        <li>Version 1.0</li><li>macOS 14 or later</li><li>Apple silicon and Intel</li>
+      </ul>
+      <p class="not-mac-note" style="margin-inline:auto">SafeClean is a Mac app. Open this page on your Mac to download it.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="foot">
+    <div>
+      <a class="brand" href="./"><img src="assets/img/icon-128.png" alt="" width="30" height="30">SafeClean</a>
+      <p>Storage cleaning that shows its work.</p>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="download/">Download</a></li>
+        <li><a href="release-notes/">Release notes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Help</h2>
+      <ul>
+        <li><a href="support/">Support</a></li>
+        <li><a href="privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p>© <span data-year>2026</span> SafeClean. All rights reserved.</p>
+    <p>Apple, Mac, macOS, iPhone, iPad and Xcode are trademarks of Apple Inc., registered in the U.S. and other countries. SafeClean is not affiliated with Apple Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

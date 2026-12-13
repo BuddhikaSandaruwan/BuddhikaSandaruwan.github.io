@@ -2,7 +2,7 @@
 
 Websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and a little JavaScript: no build step, no frameworks, no trackers, no cookies.
 
-- SafeClean for Mac: https://buddhikasandaruwan.github.io/safeclean/
+- SafeClean for Mac: https://buddhikasandaruwan.github.io/safeclean/ (source code: https://github.com/BuddhikaSandaruwan/SafeClean)
 
 ## What's here
 

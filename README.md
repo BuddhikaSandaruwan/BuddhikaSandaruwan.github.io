@@ -17,10 +17,15 @@ Websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and a little 
 | `safeclean/support/` | Questions and answers, Full Disk Access, uninstalling, contact |
 | `safeclean/privacy/` | Privacy policy for the app and this site |
 | `safeclean/release-notes/` | What's new in each version |
-| `safeclean/downloads/SafeClean-1.0.dmg` | The notarized app the download buttons point to |
 | `safeclean/assets/` | Styles (`css/site.css`), script (`js/site.js`), icons and the share image `img/og.jpg` |
 
 Pages inside `safeclean/` use relative links, so the folder works wherever it's placed.
+
+## Downloads and the download count
+
+The app itself isn't in the website files. Each version is a file on a [GitHub release](https://github.com/BuddhikaSandaruwan/BuddhikaSandaruwan.github.io/releases), and the Download button on `safeclean/download/` links to it.
+
+GitHub counts every download of a release file. `safeclean/assets/js/site.js` asks GitHub for those numbers, adds up every `SafeClean…dmg` across all releases, and shows the total on the home page and the download page. Nothing shows while the count is 0 or GitHub can't be reached. To hide small numbers, raise `SHOW_FROM` in that file, for example to 100.
 
 ## Support email
 
@@ -41,11 +46,12 @@ GitHub Pages updates the live site about a minute later.
 ## Releasing a new SafeClean version
 
 1. Build and notarize the new DMG in the SafeClean project: `./scripts/make-dmg.sh`.
-2. Copy it into `safeclean/downloads/`, for example `SafeClean-1.1.dmg`.
-3. Get its checksum: `shasum -a 256 safeclean/downloads/SafeClean-1.1.dmg`.
-4. Update the version, size, date, file name and checksum in `safeclean/download/index.html`, and the file name in the links on the other pages (search for `1.0`).
+2. Get its checksum: `shasum -a 256 SafeClean-1.1.dmg`.
+3. Publish it as a release (this also creates the tag):
+   `gh release create v1.1 SafeClean-1.1.dmg -R BuddhikaSandaruwan/BuddhikaSandaruwan.github.io --title "SafeClean 1.1" --notes "What changed"`
+4. In `safeclean/download/index.html`, point the Download button at `…/releases/download/v1.1/SafeClean-1.1.dmg` and update the version, size, date, file name and checksum. Update the version elsewhere too (search for `1.0`).
 5. Add a new `<article class="release">` at the top of `safeclean/release-notes/index.html`.
-6. Commit and push. GitHub allows files up to 100 MB.
+6. Commit and push. The download count keeps counting older versions too. Release files can be up to 2 GB.
 
 ## Using your own domain later
 

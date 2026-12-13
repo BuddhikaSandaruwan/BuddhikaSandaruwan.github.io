@@ -33,6 +33,28 @@
     });
   });
 
+  // Download count. The app is downloaded from GitHub Releases, and GitHub counts
+  // every download of a release file. Add up the SafeClean DMGs across all releases.
+  const SHOW_FROM = 1; // Raise this (for example to 100) to hide small numbers.
+  const countEls = document.querySelectorAll('[data-downloads]');
+  if (countEls.length) {
+    fetch('https://api.github.com/repos/BuddhikaSandaruwan/BuddhikaSandaruwan.github.io/releases?per_page=100', {
+      headers: { Accept: 'application/vnd.github+json' },
+    })
+      .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
+      .then((releases) => {
+        const total = releases
+          .flatMap((release) => release.assets || [])
+          .filter((asset) => /^SafeClean.*\.dmg$/i.test(asset.name))
+          .reduce((sum, asset) => sum + asset.download_count, 0);
+        if (total < SHOW_FROM) return;
+        const text = `${new Intl.NumberFormat('en-US').format(total)} download${total === 1 ? '' : 's'}`;
+        countEls.forEach((el) => { el.textContent = text; });
+        document.querySelectorAll('[data-downloads-wrap]').forEach((el) => { el.hidden = false; });
+      })
+      .catch(() => { /* No count is shown if GitHub can't be reached. */ });
+  }
+
   // SafeClean runs on a Mac: point people on other devices to that.
   const ua = navigator.userAgent;
   const isMac = /Macintosh|Mac OS X/.test(ua) && navigator.maxTouchPoints < 2;

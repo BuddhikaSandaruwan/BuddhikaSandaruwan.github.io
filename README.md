@@ -22,9 +22,9 @@ Websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and a little 
 
 Pages inside `safeclean/` use relative links, so the folder works wherever it's placed.
 
-## Still to replace
+## Support email
 
-- `support@example.com` → your real support email, in `safeclean/support/index.html` and `safeclean/privacy/index.html`.
+The support email appears in `safeclean/support/index.html` and `safeclean/privacy/index.html`. To change it, replace it in both files.
 
 ## Publishing a change
 

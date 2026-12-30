@@ -1,0 +1,4 @@
+three.min.js         three.js r128, MIT licence, https://github.com/mrdoob/three.js
+inter.woff2          Inter, SIL Open Font License 1.1, https://github.com/rsms/inter
+jetbrains-mono.woff2 JetBrains Mono, SIL Open Font License 1.1, https://github.com/JetBrains/JetBrainsMono
+../icons.js          Simple Icons, CC0 1.0, https://github.com/simple-icons/simple-icons

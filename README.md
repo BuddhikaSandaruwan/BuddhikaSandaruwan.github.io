@@ -1,6 +1,8 @@
 # BuddhikaSandaruwan.github.io
 
-Websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and a little JavaScript: no build step, no frameworks, no trackers, no cookies.
+My portfolio and the websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and JavaScript: no build step, no trackers, no cookies.
+
+- Portfolio: https://buddhikasandaruwan.github.io/
 
 - SafeClean for Mac: https://buddhikasandaruwan.github.io/safeclean/ (source code: https://github.com/BuddhikaSandaruwan/SafeClean)
 - Buy Me a Coffee: https://buymeacoffee.com/safeclean (linked from the open-source section, download page, FAQs and every footer)
@@ -9,7 +11,8 @@ Websites for my apps, hosted free on GitHub Pages. Plain HTML, CSS and a little 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The main address. For now it sends visitors to `safeclean/`. When there are more products, replace it with a page that lists them. |
+| `index.html` | My portfolio, at the main address. |
+| `portfolio/` | The portfolio's files. All of its text is in `content.js`. Fonts and three.js are in `vendor/`, so nothing loads from other sites. |
 | `404.html` | "Page not found" for every missing address. Its `<base href="/safeclean/">` makes its links work from any depth. |
 | `robots.txt` | Lets search engines read the whole site. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
@@ -71,7 +74,7 @@ where every change goes through a pull request. See its CONTRIBUTING.md.
 
 ## Adding more products
 
-Make a new folder next to `safeclean/`, for example `myapp/`. Copy `safeclean/` as a starting point, or link to `../safeclean/assets/css/site.css` to share the same styles. Then turn the root `index.html` into a page that lists every product.
+Make a new folder next to `safeclean/`, for example `myapp/`. Copy `safeclean/` as a starting point, or link to `../safeclean/assets/css/site.css` to share the same styles. Then add it to `projects` in `portfolio/content.js`.
 
 ## Preview on your Mac
 

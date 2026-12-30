@@ -1,21 +1,54 @@
 <!DOCTYPE html>
+<!-- Name, intro and links are repeated here for visitors whose scripts fail to load. The rest comes from content.js. -->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SafeClean</title>
-  <!-- The main address has no page of its own yet, so it sends visitors to SafeClean.
-       When there are more products, replace this file with a page that lists them. -->
-  <meta http-equiv="refresh" content="0; url=safeclean/">
-  <link rel="canonical" href="https://buddhikasandaruwan.github.io/safeclean/">
-  <link rel="icon" href="safeclean/assets/img/favicon-64.png" type="image/png">
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #1d1d1f; background: #fff; }
-    a { color: #0a62cc; }
-    @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #000; } a { color: #3d95ff; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddhika Sandaruwan | Senior software engineer</title>
+<meta name="description" content="Senior software engineer in Colombo building payment gateways and core banking integrations with Java and Spring Boot.">
+<link rel="canonical" href="https://buddhikasandaruwan.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buddhikasandaruwan.github.io/">
+<meta property="og:title" content="Buddhika Sandaruwan, senior software engineer">
+<meta property="og:description" content="Senior software engineer in Colombo building payment gateways and core banking integrations with Java and Spring Boot.">
+<meta property="og:image" content="https://buddhikasandaruwan.github.io/portfolio/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1420'/%3E%3Cpath d='M9 10l6 6-6 6M17 22h7' stroke='%2325c2ff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="portfolio/style.css">
 </head>
 <body>
-  <p><a href="safeclean/">Go to SafeClean</a></p>
+<canvas id="net" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#top"><span aria-hidden="true">&gt;_</span> <b id="logo">Buddhika Sandaruwan</b></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">menu()</button>
+  <nav id="nav"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a><span id="cv"></span></nav>
+</header>
+<main id="main">
+  <section id="top" class="hero">
+    <div class="hero-in">
+      <p class="pill"><i></i><span id="role">Senior Software Engineer</span></p>
+      <h1 id="name">Buddhika<br>Sandaruwan</h1>
+      <p id="intro">Building <em>payment gateways</em> and <u>core banking integrations</u> with <em>Java and Spring Boot</em>, for banks in Sri Lanka, Nigeria and the Maldives.</p>
+      <div class="acts"><a class="btn main" href="#contact">say_hello()</a><a class="btn" href="#projects">view_projects()</a></div>
+      <div id="social"></div>
+    </div>
+  </section>
+  <section id="about"><h2>About</h2><div id="aboutText"></div></section>
+  <section id="experience"><h2>Experience</h2><div id="jobs"></div></section>
+  <section id="skills"><div class="rx-head"><h2>Skill <span>Reactor</span></h2><p class="sub">Pick a technology. The core rebuilds itself, and skills I used alongside it light up.</p></div>
+    <div class="lab"><div id="reactor"><canvas id="core" aria-hidden="true"></canvas><button id="auto" aria-pressed="false">pause()</button></div><div id="detail"></div></div>
+  </section>
+  <section id="projects"><h2>Projects</h2><div id="cards"></div><h3 class="also">More work</h3><div id="more"></div></section>
+  <section id="education"><h2>Education</h2><div class="two"><div><h3>Degrees and diplomas</h3><div id="study"></div></div><div><h3>Certificates</h3><div id="certs"></div></div></div></section>
+  <section id="contact"><h2>Get in touch</h2><p class="sub">Have a role, a project or a question? I'd like to hear about it.</p><div id="reach"><a class="btn main" href="mailto:buddhikasandaruwanph@gmail.com">buddhikasandaruwanph@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/buddhika-sandaruwan/">LinkedIn</a><a class="btn" href="https://github.com/BuddhikaSandaruwan">GitHub</a></div></section>
+</main>
+<footer id="foot"></footer>
+<script src="portfolio/content.js"></script>
+<script src="portfolio/icons.js"></script>
+<script src="portfolio/main.js"></script>
+<script src="portfolio/reactor.js"></script>
+<script src="portfolio/vendor/three.min.js"></script>
+<script src="portfolio/background.js"></script>
 </body>
 </html>

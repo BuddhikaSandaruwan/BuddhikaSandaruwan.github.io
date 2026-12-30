@@ -3,12 +3,19 @@
 // your own computer they show as dashed "add this" boxes instead.
 const SITE = {
   name: "Buddhika Sandaruwan",
-  roles: ["Senior Software Engineer", "Technical Leadership", "AI-Driven Development", "Payment Gateways", "Core Banking Integrations", "IoT Development"],
-  // *word* = first accent colour, _word_ = second accent colour
-  intro: "Building *payment gateways* and _core banking integrations_ with *Java and Spring Boot*, for banks in Sri Lanka, Nigeria and the Maldives.",
+  roles: ["Senior Software Engineer", "Web and Mobile Apps", "Cloud and Microservices", "Banking and Payments", "ERP Systems", "AI-Driven Development", "IoT Development", "Technical Leadership"],
+  // *words* get the accent colour
+  headline: "I build software that *businesses run on*.",
+  intro: "Web, mobile, cloud, AI and IoT, from the first idea to a live product.",
+  facts: [
+    ["7+ years", "building software"],
+    ["5 industries", "banking, telecoms, retail, restaurants and manufacturing"],
+    ["5 countries", "Sri Lanka, the UK, Nigeria, the Maldives and Seychelles"],
+    ["MSc", "Computer Software Engineering, University of Westminster"],
+  ],
   about: [
-    "I'm a senior software engineer in Colombo, working in fintech. I lead payment gateway projects for banks from first requirements to delivery: making architecture decisions, reviewing code and mentoring engineers.",
-    "AI is part of how I work. I use Claude, ChatGPT and GitHub Copilot for coding and code review, and connect AI agents and n8n to automate workflows. I also work on IoT development, linking hardware to back-end services, such as an Arduino counting machine built for Ceylon Tobacco Company. In my own time I build native Mac apps, including SafeClean, which is free and open source.",
+    "I'm a senior software engineer in Colombo. I work across the whole product: understanding what a business needs, designing the system, building it, and leading the team that delivers it.",
+    "I've built payment gateways, ERP systems, online shops, mobile apps and connected machines. I also use AI tools such as Claude, ChatGPT and GitHub Copilot for coding, code review and automation.",
   ],
   location: "Colombo, Sri Lanka",
   email: "buddhikasandaruwanph@gmail.com",

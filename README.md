@@ -4,6 +4,7 @@ My portfolio and the websites for my apps, hosted free on GitHub Pages. Plain HT
 
 - Portfolio: https://buddhikasandaruwan.github.io/
 
+- Syntaxt: https://buddhikasandaruwan.github.io/syntaxt/
 - SafeClean for Mac: https://buddhikasandaruwan.github.io/safeclean/ (source code: https://github.com/BuddhikaSandaruwan/SafeClean)
 - Buy Me a Coffee: https://buymeacoffee.com/safeclean (linked from the open-source section, download page, FAQs and every footer)
 
@@ -13,6 +14,7 @@ My portfolio and the websites for my apps, hosted free on GitHub Pages. Plain HT
 | --- | --- |
 | `index.html` | My portfolio, at the main address. |
 | `portfolio/` | The portfolio's files. All of its text is in `content.js`. Fonts and three.js are in `vendor/`, so nothing loads from other sites. |
+| `syntaxt/` | The Syntaxt website. Contact details are in `syntaxt/settings.js`. |
 | `404.html` | "Page not found" for every missing address. Its `<base href="/safeclean/">` makes its links work from any depth. |
 | `robots.txt` | Lets search engines read the whole site. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |

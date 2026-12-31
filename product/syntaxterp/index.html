@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syntaxt ERP: one system from site request to payment</title>
+<meta name="description" content="Projects, stores, purchasing, HR, payroll and accounts in one system. Try the demo with sample data.">
+<link rel="canonical" href="https://buddhikasandaruwan.github.io/product/syntaxterp/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buddhikasandaruwan.github.io/product/syntaxterp/">
+<meta property="og:title" content="Syntaxt ERP: one system from site request to payment">
+<meta property="og:description" content="Projects, stores, purchasing, HR, payroll and accounts in one system. Try the demo with sample data.">
+<meta property="og:image" content="https://buddhikasandaruwan.github.io/product/syntaxterp/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="syntaxt-mark.svg">
+<script>
+// Use the visitor's saved choice (shared with the Syntaxt website), or their device's setting.
+let saved; try { saved = localStorage.getItem("theme"); } catch {}
+document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="home" href="#top"><img src="syntaxt-mark.svg" width="34" height="34" alt="">Syntaxt ERP</a>
+  <nav aria-label="Main"><a href="#story">How it works</a><a href="#roles">Who sees what</a><a href="#rules">Built in</a></nav>
+  <button id="theme" type="button"></button>
+  <a class="btn small" href="https://buddhikasandaruwan.github.io/product/syntaxterp/demo/">Open the demo</a>
+</header>
+<main id="main">
+  <section id="top">
+    <h1>From the site request to the supplier’s payment</h1>
+    <p class="sub">Syntaxt ERP keeps projects, stores, purchasing, HR, payroll and accounts in one system, so nobody types the same thing twice.</p>
+    <p class="acts"><a class="btn" href="https://buddhikasandaruwan.github.io/product/syntaxterp/demo/">Open the demo</a><a class="btn plain" href="#story">See how it works</a></p>
+    <div class="stage"><img src="shots/home.jpg" width="2160" height="1350" alt="The Syntaxt ERP overview page, with headcount, active projects, payroll, approvals and cash at bank"></div>
+  </section>
+
+  <section id="story">
+    <h2>Follow one request for copper pipe</h2>
+    <p class="sub">Six people work on the same record. This is the screen each of them sees.</p>
+    <ol id="steps"></ol>
+  </section>
+
+  <section id="roles">
+    <h2>Everyone sees only their own work</h2>
+    <p class="sub">Choose a job. The pages that person can open light up.</p>
+    <div id="jobs" role="group" aria-label="Job"></div>
+    <p id="count" aria-live="polite"></p>
+    <div id="board"></div>
+  </section>
+
+  <section id="rules">
+    <h2>The checks are built in</h2>
+    <dl>
+      <div><dt>Three quotations</dt><dd>A price request goes to at least three vendors. The system won't send it to fewer.</dd></div>
+      <div><dt>Approvals in order</dt><dd>An order reaches each approver only when it is their turn, so nobody can skip a step.</dd></div>
+      <div><dt>Matched before payment</dt><dd>The order, the goods received and the invoice are compared line by line.</dd></div>
+      <div><dt>Payroll for Sri Lanka</dt><dd>EPF, ETF and APIT are worked out with each payroll run.</dd></div>
+      <div><dt>Leave and payslips</dt><dd>Staff apply for leave and download their own payslips, without asking HR.</dd></div>
+      <div><dt>A record of every change</dt><dd>The audit log shows who did what, and when.</dd></div>
+    </dl>
+  </section>
+
+  <section id="try">
+    <div>
+      <h2>Try it yourself</h2>
+      <p class="sub">The demo uses a made-up company with sample people and numbers, so you can click anything. It works best on a laptop.</p>
+      <p class="acts"><a class="btn" href="https://buddhikasandaruwan.github.io/product/syntaxterp/demo/">Open the demo</a></p>
+    </div>
+    <ol class="how">
+      <li>Under "Preview only", choose a person. The password fills itself.</li>
+      <li>Press Sign in and look around as that person.</li>
+      <li>Sign out and choose someone else to see how their menu changes.</li>
+      <li>Refresh the page any time to start again.</li>
+    </ol>
+  </section>
+</main>
+<footer><span>Syntaxt ERP is made by <a href="https://buddhikasandaruwan.github.io/syntaxt/">Syntaxt</a></span><a href="#top">Back to top</a></footer>
+<script src="main.js"></script>
+</body>
+</html>

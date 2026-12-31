@@ -1,0 +1,5 @@
+Third-party files used by Syntaxt ERP
+AlbertSans     Albert Sans, SIL Open Font License 1.1, https://github.com/usted/Albert-Sans
+JetBrainsMono  JetBrains Mono, SIL Open Font License 1.1, https://github.com/JetBrains/JetBrainsMono
+remixicon      Remix Icon, https://github.com/Remix-Design/RemixIcon (see License in that repository)
+React          MIT License, Copyright (c) Meta Platforms, Inc. and affiliates, https://github.com/facebook/react
